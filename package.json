@@ -6,7 +6,7 @@
   "scripts": {
     "data": "node scripts/run-data.mjs",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node pipeline/trees.mjs --if-missing && tsc --noEmit && vite build",
     "preview": "vite preview",
     "check": "node scripts/check.mjs",
     "render": "node scripts/render.mjs"

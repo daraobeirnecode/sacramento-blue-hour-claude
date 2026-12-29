@@ -1,0 +1,88 @@
+{
+  "about": "Species to drawn-form mapping. Sizes are illustrative curves, not measurements: height = 1.4 + (hMax - 1.4)(1 - exp(-hRate * dbhCm)), crown width = wMax(1 - exp(-wRate * dbhCm)). 'h' and 'w' on a rule multiply those. The longest matching prefix of the botanical name wins, so 'quercus suber' beats 'quercus'.",
+  "archetypes": {
+    "broad":          { "label": "Broad round",         "leaf": "deciduous", "hMax": 26, "hRate": 0.022, "wMax": 21, "wRate": 0.018 },
+    "oak_deciduous":  { "label": "Deciduous oak",       "leaf": "deciduous", "hMax": 24, "hRate": 0.020, "wMax": 25, "wRate": 0.017 },
+    "oak_evergreen":  { "label": "Live and cork oak",   "leaf": "evergreen", "hMax": 17, "hRate": 0.022, "wMax": 20, "wRate": 0.020 },
+    "columnar":       { "label": "Upright, columnar",   "leaf": "deciduous", "hMax": 23, "hRate": 0.024, "wMax": 10, "wRate": 0.022 },
+    "ornamental":     { "label": "Small ornamental",    "leaf": "deciduous", "hMax": 8.5, "hRate": 0.045, "wMax": 7, "wRate": 0.045 },
+    "broad_evergreen":{ "label": "Broadleaf evergreen", "leaf": "evergreen", "hMax": 17, "hRate": 0.024, "wMax": 14, "wRate": 0.022 },
+    "palm_fan":       { "label": "Fan palm",            "leaf": "evergreen", "hMax": 24, "hRate": 0.026, "wMax": 4.6, "wRate": 0.080 },
+    "palm_date":      { "label": "Canary date palm",    "leaf": "evergreen", "hMax": 17, "hRate": 0.018, "wMax": 10.5, "wRate": 0.050 },
+    "conifer":        { "label": "Conifer",             "leaf": "evergreen", "hMax": 36, "hRate": 0.016, "wMax": 12, "wRate": 0.020 },
+    "generic":        { "label": "Other or unknown",    "leaf": "unknown",   "hMax": 13, "hRate": 0.028, "wMax": 10, "wRate": 0.028 }
+  },
+  "rules": {
+    "platanus": { "to": "broad" }, "ulmus": { "to": "broad" }, "celtis": { "to": "broad", "h": 0.85 },
+    "zelkova": { "to": "broad", "h": 0.9 }, "pistacia": { "to": "broad", "h": 0.7, "w": 0.8 }, "fraxinus": { "to": "broad", "h": 0.85 },
+    "acer": { "to": "broad", "h": 0.8, "w": 0.75 }, "tilia": { "to": "broad", "h": 0.85, "w": 0.75 }, "nyssa": { "to": "broad", "h": 0.75, "w": 0.65 },
+    "morus": { "to": "broad", "h": 0.6 }, "juglans": { "to": "broad", "h": 0.85 }, "carya": { "to": "broad" }, "catalpa": { "to": "broad", "h": 0.8, "w": 0.8 },
+    "robinia": { "to": "broad", "h": 0.8, "w": 0.7 }, "gleditsia": { "to": "broad", "h": 0.85 }, "ailanthus": { "to": "broad", "h": 0.85, "w": 0.8 },
+    "populus": { "to": "broad", "h": 1.1, "w": 0.85 }, "salix": { "to": "broad", "h": 0.65, "w": 0.8 }, "betula": { "to": "broad", "h": 0.75, "w": 0.55 },
+    "alnus": { "to": "broad", "h": 0.8, "w": 0.6 }, "fagus": { "to": "broad", "h": 0.85, "w": 0.8 }, "carpinus": { "to": "broad", "h": 0.65, "w": 0.65 },
+    "sapium": { "to": "broad", "h": 0.55, "w": 0.6 }, "koelreuteria": { "to": "broad", "h": 0.55, "w": 0.65 }, "sophora": { "to": "broad", "h": 0.7, "w": 0.8 },
+    "aesculus": { "to": "broad", "h": 0.55, "w": 0.6 }, "albizia": { "to": "broad", "h": 0.45, "w": 0.7 }, "melia": { "to": "broad", "h": 0.55, "w": 0.6 },
+    "pterocarya": { "to": "broad" }, "gymnocladus": { "to": "broad", "h": 0.8, "w": 0.7 }, "paulownia": { "to": "broad", "h": 0.6, "w": 0.6 },
+    "jacaranda": { "to": "broad", "h": 0.5, "w": 0.6 }, "ostrya": { "to": "broad", "h": 0.55, "w": 0.55 },
+
+    "quercus": { "to": "oak_deciduous", "w": 0.85 }, "quercus lobata": { "to": "oak_deciduous" }, "quercus douglasii": { "to": "oak_deciduous", "h": 0.7, "w": 0.75 },
+    "quercus robur x bicolor": { "to": "oak_deciduous", "w": 0.4 }, "quercus robur 'fastigiata'": { "to": "oak_deciduous", "w": 0.35 },
+    "quercus agrifolia": { "to": "oak_evergreen" }, "quercus wislizeni": { "to": "oak_evergreen" }, "quercus suber": { "to": "oak_evergreen", "w": 0.8 },
+    "quercus virginiana": { "to": "oak_evergreen", "w": 1.1 }, "quercus ilex": { "to": "oak_evergreen", "w": 0.8 }, "quercus fusiformis": { "to": "oak_evergreen" },
+    "quercus chrysolepis": { "to": "oak_evergreen" },
+
+    "ginkgo": { "to": "columnar" }, "pyrus": { "to": "columnar", "h": 0.55, "w": 0.75 }, "liquidambar": { "to": "columnar" },
+    "liriodendron": { "to": "columnar", "h": 1.15, "w": 1.2 }, "populus nigra italica": { "to": "columnar", "h": 1.2, "w": 0.45 },
+    "zelkova serrata 'musashino'": { "to": "columnar", "h": 0.7, "w": 0.6 }, "carpinus betulus 'fastigia": { "to": "columnar", "h": 0.6, "w": 0.7 },
+    "carpinus betulus 'jfs-kw1cb'": { "to": "columnar", "h": 0.6, "w": 0.7 }, "acer platanoides 'columnar'": { "to": "columnar", "h": 0.7, "w": 0.6 },
+    "acer platanoides 'crimson sentry'": { "to": "columnar", "h": 0.5, "w": 0.6 }, "acer rubrum 'armstrong'": { "to": "columnar", "h": 0.8, "w": 0.6 },
+    "taxodium": { "to": "columnar" }, "metasequoia": { "to": "columnar", "h": 1.2 },
+
+    "lagerstroemia": { "to": "ornamental" }, "prunus": { "to": "ornamental" }, "cercis": { "to": "ornamental" }, "malus": { "to": "ornamental" },
+    "crataegus": { "to": "ornamental" }, "cornus": { "to": "ornamental" }, "chionanthus": { "to": "ornamental" }, "acer palmatum": { "to": "ornamental" },
+    "acer tataricum": { "to": "ornamental" }, "acer buergeranum": { "to": "ornamental", "h": 1.25, "w": 1.15 }, "magnolia x soulangiana": { "to": "ornamental" },
+    "magnolia stellata": { "to": "ornamental", "h": 0.6 }, "vitex": { "to": "ornamental", "h": 0.7 }, "chilopsis": { "to": "ornamental" }, "chitalpa": { "to": "ornamental" },
+    "cotinus": { "to": "ornamental", "h": 0.7 }, "syringa": { "to": "ornamental" }, "punica": { "to": "ornamental", "h": 0.6 }, "laburnum": { "to": "ornamental" },
+    "parrotia": { "to": "ornamental" }, "styrax": { "to": "ornamental" }, "diospyros": { "to": "ornamental" },
+
+    "magnolia": { "to": "broad_evergreen" }, "magnolia grandiflora 'little gem'": { "to": "broad_evergreen", "h": 0.45, "w": 0.45 },
+    "cinnamomum": { "to": "broad_evergreen", "h": 0.95, "w": 1.25 }, "ligustrum": { "to": "broad_evergreen", "h": 0.55, "w": 0.65 },
+    "pyrus kawakamii": { "to": "broad_evergreen", "h": 0.45, "w": 0.6 }, "citrus": { "to": "broad_evergreen", "h": 0.3, "w": 0.4 }, "fortunella": { "to": "broad_evergreen", "h": 0.25, "w": 0.3 },
+    "olea": { "to": "broad_evergreen", "h": 0.5, "w": 0.65 }, "eriobotrya": { "to": "broad_evergreen", "h": 0.4, "w": 0.5 }, "umbellularia": { "to": "broad_evergreen", "h": 0.85 },
+    "arbutus": { "to": "broad_evergreen", "h": 0.45, "w": 0.55 }, "laurus": { "to": "broad_evergreen", "h": 0.55, "w": 0.55 }, "eucalyptus": { "to": "broad_evergreen", "h": 1.6, "w": 1.1 },
+    "geijera": { "to": "broad_evergreen", "h": 0.55, "w": 0.6 }, "ceratonia": { "to": "broad_evergreen", "h": 0.55, "w": 0.75 }, "maytenus": { "to": "broad_evergreen", "h": 0.6, "w": 0.6 },
+    "acacia": { "to": "broad_evergreen", "h": 0.6, "w": 0.7 }, "ficus": { "to": "broad_evergreen", "h": 0.6, "w": 0.7 }, "persea": { "to": "broad_evergreen", "h": 0.55, "w": 0.65 },
+    "callistemon": { "to": "broad_evergreen", "h": 0.35, "w": 0.4 }, "schinus": { "to": "broad_evergreen", "h": 0.6, "w": 0.9 }, "ilex": { "to": "broad_evergreen", "h": 0.45, "w": 0.45 },
+    "photinia": { "to": "broad_evergreen", "h": 0.35, "w": 0.45 }, "rhus lancea": { "to": "broad_evergreen", "h": 0.45, "w": 0.65 }, "grevillea": { "to": "broad_evergreen", "h": 1.1, "w": 0.7 },
+    "brachychiton": { "to": "broad_evergreen", "h": 0.7, "w": 0.6 }, "prunus caroliniana": { "to": "broad_evergreen", "h": 0.45, "w": 0.5 }, "prunus lyonii": { "to": "broad_evergreen", "h": 0.5, "w": 0.6 },
+    "prunus laurocerasus": { "to": "broad_evergreen", "h": 0.35, "w": 0.45 }, "nerium": { "to": "broad_evergreen", "h": 0.25, "w": 0.35 },
+
+    "washingtonia": { "to": "palm_fan" }, "washingtonia filifera": { "to": "palm_fan", "h": 0.75, "w": 1.25 }, "washingtonia robusta": { "to": "palm_fan", "h": 1.1 },
+    "syagrus": { "to": "palm_fan", "h": 0.6, "w": 1.2 }, "trachycarpus": { "to": "palm_fan", "h": 0.4, "w": 0.6 }, "chamaerops": { "to": "palm_fan", "h": 0.2, "w": 0.6 },
+    "phoenix": { "to": "palm_date" },
+
+    "sequoia": { "to": "conifer", "h": 1.15, "w": 0.85 }, "sequoiadendron": { "to": "conifer", "h": 1.1 }, "cedrus": { "to": "conifer", "h": 0.85, "w": 1.25 },
+    "pinus": { "to": "conifer", "h": 0.8, "w": 1.05 }, "calocedrus": { "to": "conifer", "h": 0.9, "w": 0.7 }, "cupressus": { "to": "conifer", "h": 0.7, "w": 0.9 },
+    "cupressus sempervirens": { "to": "conifer", "h": 0.7, "w": 0.28 }, "cupressocyparis": { "to": "conifer", "h": 0.75, "w": 0.55 }, "juniperus": { "to": "conifer", "h": 0.4, "w": 0.5 },
+    "platycladus": { "to": "conifer", "h": 0.35, "w": 0.45 }, "thuja": { "to": "conifer", "h": 0.5, "w": 0.5 }, "picea": { "to": "conifer", "h": 0.75, "w": 0.7 },
+    "pseudotsuga": { "to": "conifer" }, "taxus": { "to": "conifer", "h": 0.35, "w": 0.5 }, "podocarpus": { "to": "conifer", "h": 0.45, "w": 0.6 },
+    "araucaria": { "to": "conifer", "h": 0.8, "w": 0.8 }, "casuarina": { "to": "conifer", "h": 0.7, "w": 0.8 }
+  },
+  "botanical_typos": { "liex aquifolium": "Ilex aquifolium", "trachycarpus fortune": "Trachycarpus fortunei" },
+  "common_name_words": [
+    ["crape myrtle", "Lagerstroemia"], ["she-oak", "Casuarina"], ["desert willow", "Chilopsis linearis"], ["tallow", "Sapium sebiferum"], ["regal prince oak", "Quercus robur X bicolor"], ["plum", "Prunus"], ["cherry", "Prunus"], ["almond", "Prunus"], ["peach", "Prunus"], ["stone fruit", "Prunus"],
+    ["texas live oak", "Quercus fusiformis"], ["canyon live oak", "Quercus chrysolepis"], ["holly oak", "Quercus ilex"], ["english oak", "Quercus robur"], ["bur oak", "Quercus macrocarpa"], ["oak", "Quercus"],
+    ["sour gum", "Nyssa sylvatica"], ["gum", "Eucalyptus"], ["sycamore", "Platanus"], ["pear", "Pyrus"], ["crabapple", "Malus"], ["maple", "Acer"], ["box elder", "Acer negundo"],
+    ["zelkova", "Zelkova"], ["pistache", "Pistacia"], ["redbud", "Cercis"], ["ash", "Fraxinus"], ["hackberry", "Celtis"], ["linden", "Tilia"], ["walnut", "Juglans"], ["pecan", "Carya"],
+    ["poplar", "Populus"], ["cottonwood", "Populus"], ["willow", "Salix"], ["mulberry", "Morus"], ["locust", "Robinia"], ["birch", "Betula"], ["hornbeam", "Carpinus"], ["tulip tree", "Liriodendron"],
+    ["horsechestnut", "Aesculus"], ["buckeye", "Aesculus"], ["silk tree", "Albizia"], ["smoke tree", "Cotinus"], ["yew pine", "Podocarpus"], ["pine", "Pinus"], ["cypress", "Cupressus"], ["juniper", "Juniperus"],
+    ["cedar", "Cedrus"], ["redwood", "Sequoia"], ["monkey puzzle", "Araucaria"], ["mexican fan palm", "Washingtonia robusta"], ["fan palm", "Washingtonia"], ["canary island date palm", "Phoenix canariensis"], ["date palm", "Phoenix"], ["date-pulm", "Phoenix"],
+    ["pepper", "Schinus"], ["camphor", "Cinnamomum"], ["magnolia", "Magnolia"], ["olive", "Olea"], ["privet", "Ligustrum"], ["citrus", "Citrus"], ["fig", "Ficus"], ["holly", "Ilex"], ["arbutus", "Arbutus"],
+    ["sweet bay", "Laurus nobilis"], ["bay", "Umbellularia"], ["elm", "Ulmus"], ["photinia", "Photinia"]
+  ],
+  "not_a_tree": { "vacant": "vacant site", "planting site": "vacant site", "unplantable": "unplantable site", "stump": "stump", "dead tree": "dead tree" },
+  "dbh_inches": {
+    "classes": [["0 to 3 in", 1.5], ["4 to 6 in", 5], ["7 to 12 in", 9.5], ["13 to 18 in", 15.5], ["19 to 24 in", 21.5], ["25 to 36 in", 30.5], ["37 to 48 in", 42.5], ["49 in or more", 54]],
+    "rule": "A range uses the class holding its midpoint. Missing or unreadable values use the median class of the same archetype."
+  }
+}

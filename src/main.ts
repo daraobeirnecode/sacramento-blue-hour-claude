@@ -12,15 +12,17 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { buildCity } from './city';
 import { loadData } from './data';
+import { treePanel } from './explore';
 import { finish } from './shaders';
 import { clockText, DURATION, placeCamera, serviceTime } from './timeline';
 import { Transit } from './transit';
+import { Trees } from './trees';
 
 interface Film {
   duration: number;
   gpu: string;
   /** Draw the frame for time t, resolving once the browser has presented it. */
-  renderAt(t: number): Promise<{ vehicles: number; labels: { name: string; x: number; y: number; opacity: number }[] }>;
+  renderAt(t: number): Promise<{ vehicles: number; trees: number; labels: { name: string; x: number; y: number; opacity: number }[] }>;
 }
 declare global { interface Window { film?: Film } }
 
@@ -42,7 +44,8 @@ async function start() {
   const camera = new THREE.PerspectiveCamera(46, 9 / 16, 5, 26000);
   const city = buildCity(data.solids, data.base);
   const transit = new Transit(data.meta, data.track);
-  scene.add(city.group, transit.group);
+  const trees = new Trees(data.treeMeta, data.trees, city.lamps);
+  scene.add(city.group, transit.group, trees.group);
 
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
   const grade = new ShaderPass(finish);
@@ -96,10 +99,11 @@ async function start() {
     camera.updateMatrixWorld();
     city.update(t, (height * renderer.getPixelRatio()) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))));
     transit.update(serviceTime(t), camera);
+    trees.update(camera);
     grade.uniforms.uSeed.value = (Math.round(t * 30) * 7.13) % 100;
     composer.render();
     $('clock').textContent = clockText(t);
-    return { vehicles: transit.visible, labels: drawLabels() };
+    return { vehicles: transit.visible, trees: trees.visible, labels: drawLabels() };
   };
 
   resize();
@@ -124,6 +128,7 @@ async function start() {
   // Browser mode: play the film, or explore freely while the same clock keeps running.
   const controls = new OrbitControls(camera, renderer.domElement);
   Object.assign(controls, { enabled: false, enableDamping: true, maxPolarAngle: Math.PI * 0.49, minDistance: 60, maxDistance: 5000 });
+  const panel = treePanel(trees, data.treeMeta, city.walls, camera, renderer.domElement);
   let t = 0;
   let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let explore = false;
@@ -139,6 +144,7 @@ async function start() {
     if (explore) controls.target.copy(placeCamera(camera, t)).setY(0);
     controls.enabled = explore;
     document.body.classList.toggle('explore', explore);
+    panel.setActive(explore);
     mode.textContent = explore ? 'Film' : 'Explore';
     resize();
   };
@@ -152,6 +158,7 @@ async function start() {
     last = now;
     if (explore) controls.update(); else placeCamera(camera, t);
     draw(t);
+    panel.follow(width, height);
     scrub.value = String(t);
     $('time').textContent = clockText(t).replace(' PST', '');
   });

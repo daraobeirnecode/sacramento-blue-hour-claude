@@ -37,6 +37,21 @@ body.explore #head, body.explore #foot { display: none; }
 body.explore .mark b { font-size: 16px; bottom: 44px; padding-bottom: 5px; }
 body.explore .mark i { width: 1px; height: 44px; }
 
+#trees, #tree-info { position: absolute; background: rgb(8 14 34 / 0.86); border: 1px solid #2b3b68; border-radius: 6px; font-size: 14px; }
+#trees { display: none; left: 12px; top: 12px; width: 268px; max-height: calc(100% - 24px); overflow-y: auto; padding: 10px 12px; }
+body.explore #trees { display: block; }
+#trees summary { cursor: pointer; font-size: 16px; font-weight: 600; }
+#trees .group, #trees .row { display: flex; align-items: center; gap: 8px; }
+#trees .group { margin: 10px 0 2px; color: #ffd9a0; font-weight: 600; }
+#trees .group span:first-child, #trees .row span:nth-child(2) { flex: 1; }
+#trees .row span:last-child, #trees .group span:last-child { font-variant-numeric: tabular-nums; }
+#trees canvas { width: 28px; height: 28px; }
+#trees p { margin-top: 10px; font-size: 13px; line-height: 1.35; color: #b9c8ea; }
+#trees :focus-visible { outline: 2px solid #ffd9a0; outline-offset: 2px; }
+#tree-info { left: 0; top: 0; max-width: 270px; padding: 8px 11px; line-height: 1.4; pointer-events: none; }
+#tree-info:not([hidden]) { display: grid; }
+#tree-info b { font-size: 16px; }
+
 body.render { display: block; }
 body.render #stage { width: 1080px; height: 1920px; max-width: none; }
 body.render #controls { display: none; }

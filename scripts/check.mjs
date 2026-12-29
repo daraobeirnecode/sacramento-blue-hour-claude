@@ -30,6 +30,17 @@ function data() {
   expect(sum === s.buildings.total, `height methods add up to ${s.buildings.total} buildings`);
 }
 
+function cityTrees() {
+  const m = JSON.parse(readFileSync('dist/data/trees.json', 'utf8')), s = m.stats;
+  const sum = (o) => Object.values(o).reduce((a, n) => a + n, 0);
+  expect(s.downloaded === s.service_count && s.unique_asset_ids === s.service_count, `all ${s.service_count} City records downloaded once`);
+  expect(m.count + sum(s.excluded) === s.downloaded, `${m.count} trees drawn + ${s.excluded_total} excluded = ${s.downloaded}`);
+  expect(sum(s.all.by_archetype) === m.count && m.species.reduce((a, x) => a + x[5], 0) === m.count, 'archetype and species counts add up');
+  expect(readFileSync('dist/data/trees.bin').length === m.count * 12, 'trees.bin holds every tree');
+  // The only OSM point features ever drawn would have to come through base.json, and it has no tree layer.
+  expect(!Object.keys(JSON.parse(readFileSync('dist/data/base.json', 'utf8'))).some((k) => /tree/i.test(k)), 'no OSM tree layer in the scene');
+}
+
 async function film() {
   const { pages: [a, b], errors, close } = await open({ pages: 2 });
   console.log(`     GPU: ${await a.evaluate(() => window.film.gpu)}`);
@@ -46,16 +57,27 @@ async function film() {
       const mean = v.reduce((x, y) => x + y) / v.length;
       return { mean, sd: Math.sqrt(v.reduce((x, y) => x + (y - mean) ** 2, 0) / v.length) };
     });
-    expect(p.mean > 15 && p.sd > 15 && s.vehicles > 0, `t=${t}: picture has content (mean ${p.mean.toFixed(0)}, sd ${p.sd.toFixed(0)}), ${s.vehicles} vehicles`);
+    expect(p.mean > 15 && p.sd > 15 && s.vehicles > 0 && s.trees > 0, `t=${t}: picture has content (mean ${p.mean.toFixed(0)}, sd ${p.sd.toFixed(0)}), ${s.vehicles} vehicles, ${s.trees} trees in view`);
   }
-  // Compares the WebGL canvas. Chromium may antialias the HTML title a level or two differently per page.
-  const shot = (p, t) => p.evaluate(async (x) => { await window.film.renderAt(x); return document.getElementById('view').toDataURL(); }, t);
-  const [one, two] = await Promise.all([shot(a, 7), shot(b, 13).then(() => shot(b, 7))]);
-  expect(one.length > 1e5 && one === two, 'the same t gives a bit-identical 3D picture in two different pages');
+  // Compares the WebGL canvas. The GPU itself rounds one or two of the 6.2 million values differently by a single
+  // level in about 1 frame in 50 (also with every tree hidden), so that much is allowed and nothing more.
+  const shot = (p, t) => p.evaluate(async (x) => {
+    await window.film.renderAt(x);
+    const c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1920 }), g = c.getContext('2d');
+    g.drawImage(document.getElementById('view'), 0, 0);
+    let s = ''; const d = g.getImageData(0, 0, 1080, 1920).data;
+    for (let i = 0; i < d.length; i += 32768) s += String.fromCharCode(...d.subarray(i, i + 32768));
+    return btoa(s);
+  }, t);
+  const [one, two] = (await Promise.all([shot(a, 7), shot(b, 13).then(() => shot(b, 7))])).map((x) => Buffer.from(x, 'base64'));
+  let off = 0, step = 0;
+  for (let i = 0; i < one.length; i++) if (one[i] !== two[i]) { off++; step = Math.max(step, Math.abs(one[i] - two[i])); }
+  expect(one.length === two.length && one.length === 1080 * 1920 * 4 && off <= 6 && step <= 1,
+    `the same t gives the same 3D picture in two different pages (${off} of ${one.length} values differ, largest step ${step})`);
   const box = await a.evaluate(() => ['#head h1', '#subtitle', '#clock', '#foot p:last-child'].map((q) => {
     const r = document.createRange(); r.selectNodeContents(document.querySelector(q)); const k = r.getBoundingClientRect(); return [k.left, k.right];
   }));
-  expect(box.every(([l, r]) => l >= 30 && r <= 1062), 'overlay text sits inside the frame');
+  expect(box.every(([l, r]) => l >= 30 && r <= 1050), 'overlay text sits inside the frame');
   console.log(`     labels fully visible at sampled times: ${[...seen].join(', ')}`);
   await close();
   expect(errors.length === 0, `film: no console or page errors ${errors.join(' | ')}`);
@@ -77,7 +99,26 @@ async function interactive() {
   await p.mouse.move(640, 400); await p.mouse.down(); await p.mouse.move(800, 420, { steps: 6 }); await p.mouse.up();
   await p.waitForTimeout(500);
   expect(before !== await p.locator('.mark').first().getAttribute('style'), 'dragging orbits the camera');
+  const legend = await p.locator('#trees .row').count();
+  expect(legend === 10 && await p.locator('#trees').isVisible(), `tree legend lists ${legend} archetypes`);
+  const info = p.locator('#tree-info');
+  let found = null;
+  for (let y = 700; y > 380 && !found; y -= 24) for (let x = 400; x < 1240 && !found; x += 22) {
+    await p.mouse.move(x, y); await p.waitForTimeout(65);
+    if (await info.isVisible()) found = [x, y];
+  }
+  expect(!!found, 'pointing at a tree shows its details');
+  if (found) {
+    await p.mouse.down(); await p.mouse.up();
+    await p.mouse.move(640, 60); await p.waitForTimeout(150);
+    const text = await info.innerText();
+    expect(await info.isVisible() && /DBH/.test(text), `a click keeps them open: ${text.replace(/\n/g, ' / ')}`);
+  }
   await p.screenshot({ path: 'output/check/explore.png' });
+  const ms = await p.evaluate(() => new Promise((done) => {
+    const at = []; const f = (n) => { at.push(n); if (at.length < 91) requestAnimationFrame(f); else done((at[90] - at[0]) / 90); }; requestAnimationFrame(f);
+  }));
+  console.log(`     explore: ${ms.toFixed(1)} ms per frame at 1280x800`);
   await p.click('#mode'); await p.click('#play'); await p.waitForTimeout(300);
   await p.screenshot({ path: 'output/check/film-browser.png' });
   await close();
@@ -85,6 +126,7 @@ async function interactive() {
 }
 
 data();
+cityTrees();
 await Promise.all([film(), interactive()]);
 if (failures.length) { console.error(`${failures.length} check(s) failed`); process.exit(1); }
 console.log('All checks passed');

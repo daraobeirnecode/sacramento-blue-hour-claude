@@ -160,6 +160,65 @@ export const building = {
     }`,
 };
 
+/** Trees: aPart 0 bark, 1 foliage, 2 bare twigs. Twig shells use alpha to coverage, so no sorting is needed. */
+export const tree = {
+  vertexShader: /* glsl */ `
+    attribute float aPart;
+    attribute vec2 aLight; // street lamp exposure, per-tree random value
+    varying float vPart;
+    varying vec2 vLight;
+    varying vec3 vN;
+    varying vec3 vWorld;
+    varying float vRise;
+    void main() {
+      mat3 m = mat3(instanceMatrix);
+      vN = m * (normal / vec3(dot(m[0], m[0]), dot(m[1], m[1]), dot(m[2], m[2])));
+      vec4 w = instanceMatrix * vec4(position, 1.0);
+      vPart = aPart; vLight = aLight; vWorld = w.xyz; vRise = position.y;
+      gl_Position = projectionMatrix * viewMatrix * w;
+    }`,
+  fragmentShader: /* glsl */ `
+    ${ATMOSPHERE}
+    uniform vec3 uBark;
+    uniform vec3 uLeaf;
+    uniform float uTwigs;
+    varying float vPart;
+    varying vec2 vLight;
+    varying vec3 vN;
+    varying vec3 vWorld;
+    varying float vRise;
+    void main() {
+      vec3 toEye = cameraPosition - vWorld;
+      float dist = length(toEye);
+      vec3 v = toEye / dist;
+      vec3 n = normalize(vN);
+      if (vPart < 0.5 && dot(n, v) < 0.0) n = -n;
+      float near = exp(-dist / 260.0);
+      float leafy = step(0.5, vPart);
+      // Mottling in metres; it fades to its mean before it can shimmer.
+      float grain = mix(0.5, noise(vWorld.xz * 1.7 + vWorld.y * vec2(1.1, -1.4)), near);
+      vec3 base = mix(uBark, uLeaf, leafy) * (0.80 + 0.40 * vLight.y) * (0.55 + 0.90 * grain);
+
+      float west = max(dot(n, normalize(vec3(-0.87, 0.25, 0.5))), 0.0);
+      vec3 light = vec3(0.34, 0.46, 0.86) * (0.42 + 0.68 * (0.5 + 0.5 * n.y)) + vec3(0.95, 0.42, 0.34) * west * 0.42;
+      vec3 c = base * light;
+      // Street lamps stand 8 m up: warm on the trunk and the lower crown, gone by the top of a tall tree.
+      float lamp = vLight.x * exp(-abs(vWorld.y - 6.0) / 5.0);
+      c += (base + 0.012) * vec3(1.0, 0.50, 0.18) * (1.7 * lamp + 0.22 * exp(-max(vWorld.y, 0.0) / 6.0));
+
+      float alpha = 1.0;
+      if (vPart > 1.5) {
+        // Looking through a ball of twigs: densest in the middle, dissolving at the outline.
+        float facing = abs(dot(n, v));
+        float ragged = noise(vec2(vWorld.x + vWorld.z, vWorld.y) * 0.9 + vLight.y * 40.0);
+        alpha = uTwigs * smoothstep(0.12, 0.95, facing + 0.35 * (ragged - 0.5)) * mix(1.0, 0.2 + 1.6 * grain, near);
+        // Four samples give only five levels of cover; dithering hides the steps, which would draw a rim.
+        alpha = max(0.0, alpha + 0.24 * (hash(gl_FragCoord.xy) - 0.5) * step(0.004, alpha));
+      }
+      gl_FragColor = vec4(applyFog(c, vWorld), alpha);
+    }`,
+};
+
 export const edges = {
   vertexShader: /* glsl */ `
     attribute float aTall;

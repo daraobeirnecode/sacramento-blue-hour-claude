@@ -17,8 +17,14 @@
     </header>
     <footer id="foot">
       <p id="legend"><span class="rail">Light rail</span><span class="bus">Bus</span></p>
-      <p>Data: OpenStreetMap contributors, Overture Maps, SacRT GTFS</p>
+      <p>Data: OpenStreetMap contributors, Overture Maps, SacRT GTFS<br />City of Sacramento (City Maintained Trees, data.cityofsacramento.org)</p>
     </footer>
+    <details id="trees" open>
+      <summary id="tree-total">City trees</summary>
+      <div id="tree-list"></div>
+      <p>Point at or click a tree for its species. Source: City of Sacramento, City Maintained Trees, data.cityofsacramento.org</p>
+    </details>
+    <div id="tree-info" role="status" hidden></div>
   </main>
   <nav id="controls">
     <button id="play" type="button">Pause</button>

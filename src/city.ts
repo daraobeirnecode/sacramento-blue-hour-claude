@@ -3,7 +3,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import type { Base, Rings, Solid } from './data';
 import * as shaders from './shaders';
 
-const WATER_Y = -7;
+export const WATER_Y = -7;
 type V2 = THREE.Vector2;
 
 const ring = (flat: number[]): V2[] => {
@@ -145,7 +145,7 @@ function buildings(solids: Solid[], capitol: number) {
     ...shaders.edges, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
   }));
   outline.frustumCulled = false;
-  return [mesh(m.build(), shaders.building, 4), outline];
+  return [mesh(m.build(), shaders.building, 4), outline] as const;
 }
 
 function land(base: Base) {
@@ -225,7 +225,7 @@ function roads(base: Base) {
   points.frustumCulled = false;
   // Max blending: overlapping carriageways and junctions merge without seams.
   const surface = mesh(m.build(), shaders.road, 3, { depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  return { objects: [surface, points], uPixels };
+  return { objects: [surface, points], uPixels, lamps };
 }
 
 /** Portal towers on the mapped footprints at the mapped height; truss detail is illustrative. */
@@ -297,10 +297,13 @@ export function buildCity(solids: Solid[], base: Base) {
   river.position.y = WATER_Y;
   river.renderOrder = 1;
   river.frustumCulled = false;
-  group.add(dome, ...land(base), river, ...lit.objects, ...buildings(solids, base.capitol), towerBridge(base.bridge));
+  const [walls, outline] = buildings(solids, base.capitol);
+  group.add(dome, ...land(base), river, ...lit.objects, walls, outline, towerBridge(base.bridge));
   const uniforms = (river.material as THREE.ShaderMaterial).uniforms;
   return {
     group,
+    walls,
+    lamps: lit.lamps,
     update(t: number, pixels: number) {
       uniforms.uTime.value = t;
       lit.uPixels.value = pixels;
