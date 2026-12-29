@@ -11,3 +11,5 @@ output/
 .env
 .env.*
 __pycache__/
+
+.vercel
