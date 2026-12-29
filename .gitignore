@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+dist/
+data/raw/
+claude-run.log
+*.laz
+*.las
+*.gdb
+*.aprx
+output/
+.env
+.env.*
+__pycache__/

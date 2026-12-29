@@ -1,0 +1,18 @@
+Read CLAUDE.md and BRIEF.md in this directory, then build the entire "Sacramento at blue hour" 3D city render and vertical video project end-to-end.
+
+Work through every step completely and verify each stage before moving on:
+1. Set up the project (Vite + TypeScript + three.js, Playwright, and a local Python .venv with geopandas, shapely, pyproj, osmnx, duckdb or overturemaps, requests, etc.).
+2. Build and run the Python data pipeline (`npm run data`) using real public data:
+   - OSM buildings, roads, water, and parks for central Sacramento (Old Sacramento, Downtown, Midtown, between Sacramento River and American River, bbox around -121.515,38.565 to -121.465,38.590, adjusted if needed).
+   - Supplement missing OSM building heights from Overture Maps buildings (DuckDB on Overture public S3/Azure GeoParquet or overturemaps CLI). Apply the height rule (measured height -> levels/floors * 3.2 m -> fixed default), record the method per building, and print exact counts and percentage shares.
+   - Download SacRT static GTFS (https://apps.sacrt.com/gtfs/srtd/google_transit.zip), pick a weekday service date covered by the feed, extract a 5:00-5:15 PM PST window, interpolate light rail and bus positions along shapes between scheduled stop times.
+   - Project to EPSG:32610, clip, repair geometries, export compact scene data into the web app, and save a stats summary JSON so counts are reproducible.
+3. Build the Vite + TypeScript + three.js renderer:
+   - Cinematic blue-hour aesthetic inspired by Milan Janosov: deep twilight sky gradient, merged extruded building meshes with warm lit windows and subtle roof/edge highlights, atmospheric fog, subtle unreal bloom, dark reflective rivers, subtle parks and road network, instanced glowing transit vehicles (distinct light rail vs bus colors).
+   - Single shared time value driving both the cinematic camera flyover (starting near Tower Bridge sweeping toward the State Capitol) and transit motion.
+   - Crisp 1080x1920 9:16 overlays: big title "SACRAMENTO", one-line subtitle, running PST clock, real-coordinate projected landmark labels (Tower Bridge, State Capitol, Golden 1 Center), bottom credits "Data: OpenStreetMap contributors, Overture Maps, SacRT GTFS".
+   - Interactive orbit mode when viewed in a browser (with toggle/play/pause/scrubber).
+4. Build and run `npm run build` (must exit 0 with zero TS errors) and verify zero console/page errors in headless Playwright.
+5. Build and run `npm run render`: deterministically step the shared time value across 600 frames (20s @ 30fps) at 1080x1920 in headless Playwright, encode with ffmpeg to `output/sacramento-blue-hour.mp4` (H.264, yuv420p, 1080x1920, 30fps), and verify with `ffprobe`. Inspect a couple of sample frames to make sure WebGL rendered properly (not blank/black, crisp overlays, good framing).
+6. Write `README.md` with the exact verified counts (buildings, height-method shares, vehicles at peak, service date/window, scripts).
+7. Make a clean local git commit (exclude .venv, node_modules, output/frames if any, and claude-run.log via .gitignore; do NOT push anywhere).

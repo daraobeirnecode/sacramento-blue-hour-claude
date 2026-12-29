@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sacramento at Blue Hour</title>
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <main id="stage">
+    <canvas id="view" aria-label="3D view of central Sacramento at blue hour"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <header id="head">
+      <h1>SACRAMENTO</h1>
+      <p id="subtitle"></p>
+      <p id="clock"></p>
+    </header>
+    <footer id="foot">
+      <p id="legend"><span class="rail">Light rail</span><span class="bus">Bus</span></p>
+      <p>Data: OpenStreetMap contributors, Overture Maps, SacRT GTFS</p>
+    </footer>
+  </main>
+  <nav id="controls">
+    <button id="play" type="button">Pause</button>
+    <input id="scrub" type="range" min="0" max="20" step="0.01" value="0" aria-label="Time" />
+    <output id="time"></output>
+    <button id="mode" type="button">Explore</button>
+  </nav>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

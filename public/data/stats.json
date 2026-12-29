@@ -1,0 +1,154 @@
+{
+  "study_area_wgs84": [
+    -121.525,
+    38.558,
+    -121.455,
+    38.604
+  ],
+  "crs": "EPSG:32610",
+  "origin_utm": [
+    631525,
+    4271362
+  ],
+  "sources": {
+    "osm_timestamp": "2026-12-29T04:51:20Z",
+    "overture_release": "2026-12-16.0"
+  },
+  "buildings": {
+    "total": 15027,
+    "height_methods": {
+      "osm_height": {
+        "count": 67,
+        "share_pct": 0.45
+      },
+      "overture_height": {
+        "count": 9529,
+        "share_pct": 63.41
+      },
+      "osm_levels": {
+        "count": 202,
+        "share_pct": 1.34
+      },
+      "overture_floors": {
+        "count": 0,
+        "share_pct": 0.0
+      },
+      "default": {
+        "count": 5229,
+        "share_pct": 34.8
+      }
+    },
+    "height_attribute": 9596,
+    "height_attribute_pct": 63.86,
+    "height_m": {
+      "median": 6.0,
+      "max": 128.0
+    },
+    "level_height_m": 3.2,
+    "default_height_m": 6.0,
+    "solids_drawn": 15144,
+    "notes": {
+      "buildings_drawn_from_parts": 34,
+      "osm_parts_used": 132,
+      "outside_area": 83,
+      "overture_height_from Microsoft ML Buildings": 9529,
+      "overture_height_well_below_osm_levels": 30,
+      "overture_match_id": 14820,
+      "overture_match_none": 201,
+      "overture_match_overlap": 6
+    }
+  },
+  "base": {
+    "road_ways_context": 4703,
+    "road_ways_in_area": 2685,
+    "road_km_in_area": 393.8,
+    "rail_ways": 229,
+    "water_polygons": 87,
+    "green_polygons": 204
+  },
+  "landmarks": [
+    {
+      "name": "Tower Bridge",
+      "osm": "way/646981661",
+      "lon": -121.508519,
+      "lat": 38.580622,
+      "x": -1612.8,
+      "y": -67.9,
+      "top_m": 49.0
+    },
+    {
+      "name": "Golden 1 Center",
+      "osm": "way/313991370",
+      "lon": -121.499506,
+      "lat": 38.580205,
+      "x": -827.0,
+      "y": -101.4,
+      "top_m": 19.2
+    },
+    {
+      "name": "State Capitol",
+      "osm": "relation/20084 (dome way/457738151)",
+      "lon": -121.493695,
+      "lat": 38.576649,
+      "x": -314.3,
+      "y": -487.8,
+      "top_m": 64.0
+    }
+  ],
+  "transit": {
+    "service_date": "2026-12-15",
+    "weekday": "Tuesday",
+    "service_ids": [
+      "1"
+    ],
+    "feed_version": "SEP26 GTFS",
+    "feed_covers": [
+      "20260809",
+      "20270102"
+    ],
+    "window": "17:00-17:15 PST",
+    "sample_step_s": 2,
+    "trips_in_window_systemwide": 171,
+    "trips_in_window_in_area": 39,
+    "light_rail_trips_in_area": 10,
+    "bus_trips_in_area": 29,
+    "routes_in_area": {
+      "light_rail": [
+        "Blue",
+        "Gold",
+        "Green"
+      ],
+      "bus": [
+        "11",
+        "30",
+        "38",
+        "51",
+        "62",
+        "67",
+        "68",
+        "86",
+        "88",
+        "103",
+        "106",
+        "129",
+        "142"
+      ]
+    },
+    "peak_vehicles": 27,
+    "peak_time": "17:05:00",
+    "peak_light_rail": 8,
+    "peak_bus": 19,
+    "peak_distinct_blocks": 27,
+    "min_vehicles": 19,
+    "trips_dropped_unmatched": 0,
+    "stop_to_shape_offset_m": {
+      "median": 7.4,
+      "max": 34.4
+    },
+    "speed_mps": {
+      "median": 4.2,
+      "p99": 13.5,
+      "max": 16.3
+    }
+  }
+}
